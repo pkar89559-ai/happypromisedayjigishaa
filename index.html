@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Promise Day ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+margin:0;
+font-family:Poppins;
+background: radial-gradient(circle at top,#1a001f,#000);
+color:white;
+overflow-x:hidden;
+text-align:center;
+}
+
+/* Star Background */
+.stars{
+position:fixed;
+width:100%;
+height:100%;
+background:url("https://www.transparenttextures.com/patterns/stardust.png");
+opacity:0.4;
+z-index:-1;
+animation:moveStars 60s linear infinite;
+}
+
+@keyframes moveStars{
+from{background-position:0 0;}
+to{background-position:1000px 1000px;}
+}
+
+/* Heading */
+h1{
+font-family:'Great Vibes';
+font-size:70px;
+margin-top:20px;
+background:linear-gradient(45deg,#ff7eb3,#fff);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+/* 3D Carousel */
+
+.carousel{
+position:relative;
+width:280px;
+height:380px;
+margin:40px auto;
+transform-style:preserve-3d;
+animation:rotate 20s infinite linear;
+}
+
+.carousel img{
+position:absolute;
+width:100%;
+height:100%;
+object-fit:cover;
+border-radius:25px;
+box-shadow:0 0 25px hotpink;
+}
+
+.carousel img:nth-child(1){transform:rotateY(0deg) translateZ(350px);}
+.carousel img:nth-child(2){transform:rotateY(72deg) translateZ(350px);}
+.carousel img:nth-child(3){transform:rotateY(144deg) translateZ(350px);}
+.carousel img:nth-child(4){transform:rotateY(216deg) translateZ(350px);}
+.carousel img:nth-child(5){transform:rotateY(288deg) translateZ(350px);}
+
+@keyframes rotate{
+from{transform:rotateY(0deg);}
+to{transform:rotateY(360deg);}
+}
+
+/* Glass Section */
+
+.container{
+width:90%;
+max-width:500px;
+margin:auto;
+padding:25px;
+border-radius:25px;
+backdrop-filter: blur(15px);
+background:rgba(255,255,255,0.1);
+box-shadow:0 0 20px rgba(255,0,100,0.3);
+}
+
+/* Promise Cards */
+
+.card{
+margin:15px 0;
+padding:15px;
+border-radius:15px;
+cursor:pointer;
+background:rgba(255,255,255,0.1);
+transition:0.4s;
+border:1px solid rgba(255,255,255,0.2);
+}
+
+.card:hover{
+transform:scale(1.07);
+box-shadow:0 0 20px hotpink;
+}
+
+.message{
+display:none;
+margin-top:10px;
+}
+
+/* Button */
+
+button{
+margin-top:20px;
+padding:12px 25px;
+border:none;
+border-radius:25px;
+font-size:16px;
+background:linear-gradient(45deg,#ff4d6d,#ff7eb3);
+color:white;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.1);
+}
+
+/* Popup */
+
+.popup{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.9);
+display:none;
+justify-content:center;
+align-items:center;
+z-index:999;
+}
+
+.popup-content{
+background:black;
+padding:30px;
+border-radius:20px;
+box-shadow:0 0 40px hotpink;
+max-width:400px;
+}
+
+/* Hearts */
+
+.heart{
+position:fixed;
+animation: float 6s linear infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(100vh);}
+100%{transform:translateY(-10vh);}
+}
+
+/* Counter */
+
+.counter{
+font-size:20px;
+margin-bottom:15px;
+color:#ff9ecf;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="stars"></div>
+
+<h1>Happy Promise Day ❤️</h1>
+
+<!-- 💎 3D PHOTO CAROUSEL -->
+<div class="carousel">
+<img src="photo1.jpg">
+<img src="photo2.jpg">
+<img src="photo3.jpg">
+<img src="photo4.jpg">
+<img src="photo5.jpg">
+</div>
+
+<!-- 💖 PROMISE SECTION -->
+<div class="container">
+
+<div class="counter">
+Together Since ❤️ <br>
+<span id="days"></span> Days
+</div>
+
+<div class="card" onclick="toggle(this)">
+💞 Promise 1
+<div class="message">I promise to always respect and care for you.</div>
+</div>
+
+<div class="card" onclick="toggle(this)">
+🌸 Promise 2
+<div class="message">I promise to support you in every situation.</div>
+</div>
+
+<div class="card" onclick="toggle(this)">
+✨ Promise 3
+<div class="message">I promise to protect your smile forever.</div>
+</div>
+
+<div class="card" onclick="toggle(this)">
+⭐ Promise 4
+<div class="message">I promise to stay loyal and honest always.</div>
+</div>
+
+<button onclick="showPopup()">Open Final Promise 🎁</button>
+
+</div>
+
+<!-- FINAL PROMISE POPUP -->
+<div class="popup" id="popup">
+<div class="popup-content">
+<h2>My Final Promise ❤️</h2>
+<p id="typingText"></p>
+<br>
+<button onclick="closePopup()">Close</button>
+</div>
+</div>
+
+<script>
+
+/* Toggle Cards */
+function toggle(card){
+let msg=card.querySelector(".message");
+msg.style.display = msg.style.display==="block" ? "none":"block";
+}
+
+/* Typing Final Promise */
+function showPopup(){
+document.getElementById("popup").style.display="flex";
+
+let text="No matter what life brings, I promise to stand beside you, love you endlessly, and never let go ❤️";
+let i=0;
+let typing=document.getElementById("typingText");
+typing.innerHTML="";
+
+let type=setInterval(()=>{
+typing.innerHTML+=text.charAt(i);
+i++;
+if(i>text.length) clearInterval(type);
+},40);
+}
+
+function closePopup(){
+document.getElementById("popup").style.display="none";
+}
+
+/* Relationship Counter (Change Date Here) */
+let startDate=new Date("2025-12-17"); // CHANGE DATE
+let today=new Date();
+let diff=Math.floor((today-startDate)/(1000*60*60*24));
+document.getElementById("days").innerText=diff;
+
+/* Floating Hearts */
+function createHeart(){
+let heart=document.createElement("div");
+heart.classList.add("heart");
+heart.innerHTML="❤️";
+heart.style.left=Math.random()*100+"vw";
+heart.style.fontSize=Math.random()*20+15+"px";
+document.body.appendChild(heart);
+setTimeout(()=>heart.remove(),6000);
+}
+setInterval(createHeart,500);
+
+</script>
+
+</body>
+</html>
